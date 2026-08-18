@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zodiac Sign Characteristics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="background">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="glow-orb top-left"></div>
+        <div class="glow-orb bottom-right"></div>
+    </div>
+
+    <!-- Landing View -->
+    <main class="view-landing" id="landing-view">
+        <div class="glass-panel main-form-panel">
+            <div class="landing-image-wrapper">
+                <img src="/static/zodiac_wheel.jpg" alt="Mystic Zodiac Wheel" class="mystic-wheel-img">
+            </div>
+            <h1 class="mystic-title">Discover Your Cosmic Identity</h1>
+            <p class="subtitle">Enter your birth date to unlock the secrets of the stars.</p>
+            
+            <form id="zodiac-form">
+                <div class="input-group">
+                    <input type="date" id="birthdate" name="birthdate" required>
+                </div>
+                <button type="submit" class="btn-glow">Consult The Stars</button>
+            </form>
+            <div id="error-message" class="error-hidden"></div>
+        </div>
+    </main>
+
+    <!-- Full Page Dashboard View -->
+    <main class="view-dashboard hidden" id="dashboard-view" style="display: none;">
+        <button class="back-btn" id="back-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Cosmos
+        </button>
+        
+        <div class="dashboard-grid">
+            <!-- Hero Column -->
+            <div class="hero-section glass-panel">
+                <div class="symbol-wrapper">
+                    <span id="zodiac-symbol" class="symbol"></span>
+                    <div class="symbol-glow"></div>
+                </div>
+                <h2 id="zodiac-name" class="mystic-title large"></h2>
+                <div class="badges">
+                    <span class="badge" id="zodiac-element"></span>
+                    <span class="badge outline" id="zodiac-planet"></span>
+                </div>
+                <p id="zodiac-description" class="lead-text"></p>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="details-section">
+                <!-- Strengths & Weaknesses -->
+                <div class="detail-card glass-panel wide">
+                    <h3>Core Traits</h3>
+                    <div class="traits-split">
+                        <div class="trait-list positive">
+                            <h4>Strengths</h4>
+                            <p id="zodiac-strengths"></p>
+                        </div>
+                        <div class="trait-list negative">
+                            <h4>Weaknesses</h4>
+                            <p id="zodiac-weaknesses"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fast Facts -->
+                <div class="detail-card glass-panel">
+                    <h3>Lucky Numbers</h3>
+                    <p id="zodiac-numbers" class="highlight-text"></p>
+                </div>
+
+                <div class="detail-card glass-panel">
+                    <h3>Lucky Color</h3>
+                    <p id="zodiac-color" class="highlight-text"></p>
+                </div>
+
+                <div class="detail-card glass-panel wide compatibility">
+                    <h3>Best Compatibility</h3>
+                    <div class="comp-wrapper">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <p id="zodiac-compatibility" class="highlight-text"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
